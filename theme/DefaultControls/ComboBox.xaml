@@ -44,7 +44,7 @@
                                    Placement="Bottom" Focusable="False" AllowsTransparency="True">
                                 <Grid MaxHeight="{TemplateBinding MaxDropDownHeight}" MinWidth="{TemplateBinding ActualWidth}"
                                       SnapsToDevicePixels="{TemplateBinding SnapsToDevicePixels}">
-                                    <Border BorderBrush="{DynamicResource PopupBorderBrush}"
+                                    <Border Margin="10" CornerRadius="3" Effect="{DynamicResource PopupShadow}" BorderBrush="{DynamicResource PopupBorderBrush}"
                                             BorderThickness="{DynamicResource PopupBorderThickness}"
                                             Background="{DynamicResource PopupBackgroundBrush}">
                                         <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">

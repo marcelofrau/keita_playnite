@@ -34,6 +34,43 @@ see `THIRD_PARTY_LICENSES.md`.
 - [ ] Iterate on visual feedback and document any failed approaches.
 - [ ] Audit unused extensions separately before disabling or removing them.
 
+## Bottom grid details
+
+- Place the details panel below the grid at a fixed height.
+- Keep three columns: cover and actions; game metadata; description and notes.
+- Preserve Playnite's named template parts, commands and visibility settings.
+- Keep metadata and description independently scrollable.
+- Test missing cover, no selection, long text and resizing
+  in Playnite before treating the layout as complete.
+- README screenshots must be real captures, never mockups presented as the app.
+- The artwork column is narrow, with actions below a larger cover. The wider
+  metadata column has two subcolumns; description occupies the narrower right
+  column. The panel leaves less vertical space for the cover grid.
+- The game title and bordered close button share a header above all three
+  columns. Verify title truncation and close behavior in Playnite.
+- Play and More use icon templates while preserving their original content for
+  tooltips and accessibility; context actions retain their text labels.
+- Metadata lists wrap horizontally and use comma separators without replacing
+  Playnite's item commands. Verify empty, single and multiple items in Playnite.
+- A headless WPF check covers separator visibility for zero, one and three
+  items. A first attempt using `xml:space="preserve"` also preserved template
+  indentation; the final style uses a comma and right margin instead.
+- The sidebar and standard window title bars share a lighter olive surface.
+  Verify title dragging, window buttons and sidebar positions in Playnite.
+- Details view uses the grid's dark green content background. Verify both
+  list positions and games with and without background images.
+- Popup backgrounds use a 93% opaque olive brush. The notification panel
+  retains an opaque surface. Check menus, nested menus, dropdowns and calendar
+  against light and dark content in Playnite.
+- Menus and dropdowns use a shared drop shadow with surrounding space to reduce
+  clipping. Verify screen-edge placement, legibility, interaction and
+  performance in Playnite; the calendar popup is unchanged.
+- Menu and dropdown surfaces use a 3 px corner radius. Verify long lists,
+  submenu corners and selection highlights against the rounded edges.
+- The shared control radius is 3 px for inputs, selectors and other controls
+  that use Playnite's `ControlCornerRadius` resource. Window frames remain
+  unchanged. Check focus outlines and child content at rounded corners.
+
 ## Constraints
 
 - Do not overwrite built-in or installed themes.
@@ -42,6 +79,24 @@ see `THIRD_PARTY_LICENSES.md`.
 - Broad compatibility and appearance remain incompletely verified across views.
 - The cover mask scales with grid zoom; its radius is approximately 3 pixels
   at a 172 × 229 cover size. Opacity masks may affect rendering performance.
+
+## Packaging and releases
+
+- Publish a versioned ZIP containing the theme, installer, README and Playnite
+  license notice. Playnite's official `.pthm` packaging requires Toolbox;
+  this project does not fabricate that format.
+- Detect Playnite's running process, common install paths and uninstall
+  registry entries. Ask the user when multiple candidates exist or none is
+  found. Allow an explicit user-data directory for custom profiles.
+- Default the data directory to the program directory for portable installs
+  and `%APPDATA%\Playnite` for standard installs, matching Playnite 10.67.
+- Never overwrite an unknown existing directory. Require confirmation before
+  updating this theme, move the old copy to a backup, and restore it if the
+  new installation fails. Never alter Playnite's settings or game library.
+- CI validates XAML, metadata separators and installation scenarios on Windows.
+  Version tags must match `theme/theme.yaml` before creating a release.
+- Verify installation in temporary fixtures, the published ZIP and the
+  GitHub Actions run. Visual Playnite testing remains separate.
 
 ## Visual feedback
 

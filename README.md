@@ -1,32 +1,121 @@
 # Keita Classic Green
 
-A Playnite Desktop theme inspired by the olive-green Steam client. It uses a
-subdued palette, a solid background and subtly rounded grid covers while
-retaining Playnite's built-in controls and game details.
+**A little old Steam. A lot of Playnite.**
 
-## Status
+Keita Classic Green brings the olive tones and understated controls of the
+classic Steam era to Playnite Desktop, with a cover grid at the heart of your
+library.
 
-Tested interactively with Playnite 10.67; further visual and compatibility
-testing is ongoing. The theme uses the Oxanium font when installed, but does
-not bundle it. It does not bundle extensions or images. Inherited Playnite
-controls may still animate.
+> **Early preview:** built and tested with Playnite 10.67. The theme is still
+> evolving through hands-on feedback; some screens and extensions may need
+> further visual refinement.
 
-## Manual installation
+## Features
 
-1. Copy the `theme` folder to Playnite's `Themes/Desktop` directory, renaming
-   the copy to `KeitaClassicGreen_9ce3d6c6-bc66-4e31-bd8a-fc709f9d5a77`.
-2. Restart Playnite, select **Keita Classic Green** in Desktop appearance
-   settings, and select Grid view.
-3. Disable background image animation in Playnite's appearance settings.
-   This is a Playnite setting, not a setting controlled by this theme.
+- **Classic palette** — olive surfaces, dark green panels and warm text.
+- **Cover-first library** — a grid with subtle rounded corners.
+- **Game details below the grid** — a fixed-height panel with three
+  columns for artwork and actions, metadata, and description.
+- **Desktop controls** — themed inputs, lists, buttons and title-bar controls.
+- **Oxanium typography** — used when the font is installed on your system.
 
-Keep the existing themes as a fallback. To update the prototype, replace only
-the copied theme folder after closing Playnite. The source of truth is `theme/`
-in this repository.
+The theme does not bundle fonts, extensions or images. Some Playnite controls
+retain their own animations.
 
-## Design and verification
+## Preview
 
-See [the project plan](docs/plan.md). Some XAML files are adapted from
-Playnite's default theme; see [third-party licenses](THIRD_PARTY_LICENSES.md).
-Theme resource overrides follow
-[Playnite's theme documentation](https://api.playnite.link/docs/tutorials/themes/introduction.html).
+### Grid view
+
+![Cover grid with the bottom game details panel](docs/grid-view.png)
+
+### Details view
+
+![Game details and artwork](docs/detail-view.png)
+
+### List view
+
+![Game library in list view](docs/list-view.png)
+
+### Settings
+
+![Playnite settings with the theme applied](docs/settings.png)
+
+## Install
+
+### Release ZIP
+
+1. Download the latest ZIP from [Releases](https://github.com/marcelofrau/keita_playnite/releases)
+   and extract it.
+2. Close Playnite completely, including its tray process.
+3. In the extracted folder, run the installer in PowerShell:
+
+   ```powershell
+   powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Install-Theme.ps1
+   ```
+
+   The installer looks for Playnite and asks for its installation folder if it
+   cannot find it. When multiple installations are found, choose one.
+4. Start Playnite, select **Keita Classic Green** in Desktop appearance
+   settings, and switch to Grid view.
+
+The installer detects portable versus standard installs. To specify a location
+or a custom Playnite user-data directory, use:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\Install-Theme.ps1 -PlaynitePath "C:\Apps\Playnite" -UserDataPath "D:\PlayniteData"
+```
+
+Omit `-UserDataPath` when using Playnite's default data location. Existing
+copies of this theme require confirmation before updating; the installer saves
+the previous folder under `Themes/KeitaClassicGreen-backups`. It refuses to
+replace a folder whose manifest has a different theme ID. It does not change
+your library or Playnite settings. Symbolic links and junctions in installation
+paths are not supported.
+
+### Manual installation
+
+1. Download this repository or the release ZIP and extract it.
+2. Copy the `theme` folder into your Playnite Desktop themes directory:
+
+   ```text
+   <Playnite data directory>/Themes/Desktop/
+   ```
+
+3. Rename the copied folder to:
+
+   ```text
+   KeitaClassicGreen_9ce3d6c6-bc66-4e31-bd8a-fc709f9d5a77
+   ```
+
+4. Restart Playnite, select **Keita Classic Green** in Desktop appearance
+   settings, and switch to Grid view.
+For a quieter background, disable background image animation in Playnite's
+appearance settings. This setting is not controlled by the theme.
+
+Keep your existing themes as a fallback. To update, close Playnite and replace
+only the installed copy of this theme. The source of truth is `theme/`.
+
+## Project map
+
+```text
+theme/                   Playnite theme manifest and XAML resources
+Install-Theme.ps1        Windows installer
+scripts/                 Release packaging
+docs/plan.md             Design, feedback and verification history
+tests/                   Theme, installer and package checks
+.github/workflows/       Windows CI and tag-triggered preview releases
+AGENTS.md                Project-specific development guidance
+THIRD_PARTY_LICENSES.md  Notices for adapted Playnite files
+```
+
+## Compatibility and development
+
+The theme has been used interactively with Playnite 10.67. Other versions,
+window sizes and extension-provided interfaces still need testing. The bottom
+details layout is a new change and requires a fresh Playnite test.
+
+Theme dictionaries override parts of Playnite's default Desktop theme. Read
+the [project plan](docs/plan.md) and
+[Playnite theme documentation](https://api.playnite.link/docs/tutorials/themes/introduction.html)
+before making changes. Adapted Playnite files retain their
+[third-party license notice](THIRD_PARTY_LICENSES.md).

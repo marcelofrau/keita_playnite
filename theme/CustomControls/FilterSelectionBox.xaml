@@ -60,7 +60,7 @@
                 <Popup Placement="Bottom" Focusable="False" AllowsTransparency="True" Name="Popup"
                        IsOpen="{Binding IsChecked, ElementName=MainToggle, Mode=TwoWay, Delay=100}" StaysOpen="False"
                        MaxHeight="300" MinWidth="{Binding ActualWidth, ElementName=MainToggle}">
-                    <Border Background="{DynamicResource PopupBackgroundBrush}"
+                    <Border Margin="10" CornerRadius="3" Effect="{DynamicResource PopupShadow}" Background="{DynamicResource PopupBackgroundBrush}"
                             BorderThickness="{DynamicResource PopupBorderThickness}"
                             BorderBrush="{DynamicResource PopupBorderBrush}">
                         <ItemsControl x:Name="PART_ItemsPanel" />

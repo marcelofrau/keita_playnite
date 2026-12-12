@@ -1,0 +1,63 @@
+name: Validate and release
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Validate theme
+        shell: pwsh
+        run: ./tests/Validate-Theme.ps1
+      - name: Test metadata separators
+        shell: pwsh
+        run: |
+          powershell.exe -NoProfile -STA -File ./tests/Test-MetadataLists.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Test installer
+        shell: pwsh
+        run: |
+          powershell.exe -NoProfile -File ./tests/Test-Installer.ps1
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - name: Build and verify ZIP
+        shell: pwsh
+        run: |
+          $archive = ./scripts/Build-Package.ps1
+          ./tests/Test-Package.ps1 -Archive $archive
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: validate
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+      - name: Validate version and build ZIP
+        shell: pwsh
+        run: |
+          $manifest = Get-Content ./theme/theme.yaml -Raw
+          if ($manifest -notmatch '(?m)^Version:\s*(\d+\.\d+\.\d+)\s*$') {
+            throw 'Invalid version in theme manifest.'
+          }
+          if ($env:GITHUB_REF_NAME -cne "v$($Matches[1])") {
+            throw 'The tag does not match the theme manifest version.'
+          }
+          $archive = ./scripts/Build-Package.ps1
+          ./tests/Test-Package.ps1 -Archive $archive
+          "PACKAGE_PATH=$archive" | Out-File -FilePath $env:GITHUB_ENV -Append
+      - name: Publish preview release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create $env:GITHUB_REF_NAME $env:PACKAGE_PATH --verify-tag --title "Keita Classic Green $env:GITHUB_REF_NAME" --generate-notes --prerelease
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
