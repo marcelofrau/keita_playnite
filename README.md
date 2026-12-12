@@ -1,3 +1,5 @@
+![Keita Classic Green — a Playnite Desktop theme](docs/social-preview.png)
+
 # Keita Classic Green
 
 **A little old Steam. A lot of Playnite.**
@@ -26,19 +28,19 @@ retain their own animations.
 
 ### Grid view
 
-![Cover grid with the bottom game details panel](docs/grid-view.png)
+![Cover grid with the bottom game details panel](docs/snapshots/grid-view.png)
 
 ### Details view
 
-![Game details and artwork](docs/detail-view.png)
+![Game details and artwork](docs/snapshots/detail-view.png)
 
 ### List view
 
-![Game library in list view](docs/list-view.png)
+![Game library in list view](docs/snapshots/list-view.png)
 
 ### Settings
 
-![Playnite settings with the theme applied](docs/settings.png)
+![Playnite settings with the theme applied](docs/snapshots/settings.png)
 
 ## Install
 

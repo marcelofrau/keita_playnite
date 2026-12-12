@@ -8,8 +8,9 @@ try {
     $entries = @($zip.Entries | ForEach-Object { $_.FullName.Replace('\', '/') })
     foreach ($required in @(
         'theme/theme.yaml', 'theme/THIRD_PARTY_LICENSES.md', 'Install-Theme.ps1',
-        'README.md', 'THIRD_PARTY_LICENSES.md', 'docs/grid-view.png',
-        'docs/detail-view.png', 'docs/list-view.png', 'docs/settings.png'
+        'README.md', 'THIRD_PARTY_LICENSES.md', 'docs/social-preview.png',
+        'docs/snapshots/grid-view.png', 'docs/snapshots/detail-view.png',
+        'docs/snapshots/list-view.png', 'docs/snapshots/settings.png'
     )) {
         if ($required -notin $entries) {
             throw "Package is missing: $required"

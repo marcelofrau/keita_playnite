@@ -97,6 +97,8 @@ see `THIRD_PARTY_LICENSES.md`.
   Version tags must match `theme/theme.yaml` before creating a release.
 - Verify installation in temporary fixtures, the published ZIP and the
   GitHub Actions run. Visual Playnite testing remains separate.
+- The README uses the screenshots in `docs/snapshots/` and the project banner
+  in `docs/social-preview.png`. The matching SVG is the editable artwork.
 
 ## Visual feedback
 

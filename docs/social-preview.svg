@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="640" viewBox="0 0 1280 640">
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#46543d"/>
+      <stop offset="1" stop-color="#20291e"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#45513c"/>
+      <stop offset="1" stop-color="#303b2b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1280" height="640" fill="url(#background)"/>
+  <rect x="22" y="22" width="1236" height="596" rx="8" fill="none" stroke="#899a72" stroke-opacity=".33"/>
+  <path d="M56 75h62" stroke="#a9be81" stroke-width="5"/>
+  <text x="56" y="136" fill="#b9c9a0" font-family="Arial, sans-serif" font-size="17" font-weight="bold" letter-spacing="3">A PLAYNITE DESKTOP THEME</text>
+  <text x="52" y="255" fill="#f1f0df" font-family="Arial, sans-serif" font-size="106" font-weight="bold" letter-spacing="2">KEITA</text>
+  <text x="56" y="328" fill="#adc38b" font-family="Arial, sans-serif" font-size="51" font-weight="bold" letter-spacing="2">CLASSIC GREEN</text>
+  <path d="M58 367h388" stroke="#879a72" stroke-opacity=".6"/>
+  <text x="58" y="411" fill="#d2d7c2" font-family="Arial, sans-serif" font-size="22">A little old Steam. A lot of Playnite.</text>
+  <text x="58" y="565" fill="#9cab87" font-family="Arial, sans-serif" font-size="15" letter-spacing="2">A CLASSIC LIBRARY, REIMAGINED</text>
+  <rect x="637" y="105" width="580" height="411" rx="8" fill="#141b13" opacity=".5"/>
+  <rect x="626" y="93" width="580" height="411" rx="8" fill="url(#panel)" stroke="#879b73" stroke-width="2"/>
+  <rect x="627" y="94" width="578" height="36" rx="6" fill="#53634a"/>
+  <circle cx="648" cy="112" r="4" fill="#b6cba0"/>
+  <circle cx="663" cy="112" r="4" fill="#899e75"/>
+  <circle cx="678" cy="112" r="4" fill="#748866"/>
+  <rect x="648" y="148" width="72" height="329" rx="3" fill="#364430"/>
+  <path d="M662 166h42 M662 182h31 M662 198h39 M662 232h34 M662 248h29 M662 264h39 M662 298h35" stroke="#91a47f" stroke-opacity=".5" stroke-width="4"/>
+  <rect x="739" y="148" width="445" height="329" rx="3" fill="#263122"/>
+  <rect x="758" y="168" width="89" height="126" rx="4" fill="#788c66"/>
+  <path d="M758 269l30-34 25 21 34-48v86h-89z" fill="#4a6141"/>
+  <circle cx="821" cy="194" r="10" fill="#c2ce9c"/>
+  <rect x="863" y="168" width="89" height="126" rx="4" fill="#4e6448"/>
+  <path d="M875 282l25-74 17 42 13-27 12 59z" fill="#a2b17e" opacity=".8"/>
+  <rect x="968" y="168" width="89" height="126" rx="4" fill="#8a9368"/>
+  <circle cx="1012" cy="226" r="31" fill="#bec69b" opacity=".75"/>
+  <path d="M968 270l34-29 22 17 33-38v74h-89z" fill="#5b6d4a"/>
+  <rect x="1073" y="168" width="89" height="126" rx="4" fill="#5d7758"/>
+  <path d="M1085 267l20-31 13 13 25-43 13 61z" fill="#aabb89"/>
+  <rect x="758" y="311" width="89" height="126" rx="4" fill="#596b50"/>
+  <circle cx="802" cy="362" r="24" fill="#a7b987"/>
+  <path d="M758 415l32-29 27 19 30-29v61h-89z" fill="#364d38"/>
+  <rect x="863" y="311" width="89" height="126" rx="4" fill="#71815d"/>
+  <path d="M873 418l30-74 16 33 12-22 13 63z" fill="#b5c29a"/>
+  <rect x="968" y="311" width="89" height="126" rx="4" fill="#455e45"/>
+  <circle cx="1012" cy="364" r="26" fill="#a0b27f"/>
+  <rect x="1073" y="311" width="89" height="126" rx="4" fill="#81906a"/>
+  <path d="M1073 409l33-35 22 21 34-50v92h-89z" fill="#4c6446"/>
+  <rect x="862" y="167" width="91" height="128" rx="4" fill="none" stroke="#b3cd90" stroke-width="3"/>
+</svg>
