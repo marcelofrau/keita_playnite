@@ -46,6 +46,26 @@ see `THIRD_PARTY_LICENSES.md`.
 - The artwork column is narrow, with actions below a larger cover. The wider
   metadata column has two subcolumns; description occupies the narrower right
   column. The panel leaves less vertical space for the cover grid.
+- The first revision gave artwork 225 px and panel 410 px. Capping the cover
+  at 280 px did not prevent buttons from scrolling. This layout is superseded
+  by the bottom-row arrangement below.
+- Feedback on the 410 px panel: actions scrolled below tall covers, and
+  metadata spread too far across wide windows. Use a 380 px panel; place
+  actions in a bottom row and let the cover scale in the remaining row.
+  Keep the artwork column fixed, cap metadata at 850 px, and tighten label
+  spacing. Verify portraits, wide covers, narrow windows and long links in
+  Playnite. The previous scroll-based artwork layout did not meet this goal.
+- A follow-up screenshot showed the cover left-aligned, buttons wider than
+  the art, and a long list of links wrapping inside the right subcolumn.
+  Center the cover and 200 px action row together, move links below both
+  metadata subcolumns, strengthen the title, and return 20 px to the grid
+  by reducing the panel to 360 px. Keep individual links clickable.
+  Verify image scaling and link wrapping at different window sizes; leading
+  commas can still appear after wrapping in Playnite's current item template.
+- The installation folder remains a clickable button. Truncate only its
+  displayed path with a character ellipsis in its constrained metadata cell;
+  show the full path in the tooltip and preserve the original command and
+  accessibility name. Verify short and long paths in Playnite.
 - The game title and bordered close button share a header above all three
   columns. Verify title truncation and close behavior in Playnite.
 - Play and More use icon templates while preserving their original content for
@@ -99,6 +119,9 @@ see `THIRD_PARTY_LICENSES.md`.
   GitHub Actions run. Visual Playnite testing remains separate.
 - The README uses the screenshots in `docs/snapshots/` and the project banner
   in `docs/social-preview.png`. The matching SVG is the editable artwork.
+- Release v1.10.13 is the first stable ZIP after v0.10.9 preview. Its tag must
+  match the manifest, and CI publishes the curated notes in
+  `docs/releases/v1.10.13.md` rather than auto-generated commit notes.
 
 ## Visual feedback
 

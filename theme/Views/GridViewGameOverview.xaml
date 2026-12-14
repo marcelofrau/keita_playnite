@@ -24,6 +24,7 @@
                                         Command="{MainViewModel CloseGameSideBarCommand}" />
                                 <TextBlock Name="PART_TextDisplayName"
                                            FontSize="{DynamicResource FontSizeLarge}"
+                                           FontWeight="SemiBold"
                                            Foreground="{DynamicResource TextBrush}"
                                            VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
                             </DockPanel>
@@ -51,19 +52,21 @@
                                     </Style>
                                 </Grid.Style>
                                 <Grid.ColumnDefinitions>
-                                    <ColumnDefinition Width="210" />
-                                    <ColumnDefinition Width="3*" />
+                                    <ColumnDefinition Width="225" />
+                                    <ColumnDefinition Width="3*" MaxWidth="850" />
                                     <ColumnDefinition Width="1.5*" />
                                 </Grid.ColumnDefinitions>
-                                <ScrollViewer Grid.Column="0" Margin="0,0,12,0"
-                                              HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto">
-                                <StackPanel>
-                                    <Image Name="PART_ImageCover" Width="200" MaxHeight="350"
-                                           Stretch="Uniform" VerticalAlignment="Top" HorizontalAlignment="Left"
+                                <Grid Grid.Column="0" Margin="0,0,12,0">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <Image Name="PART_ImageCover" MaxWidth="200" MaxHeight="280"
+                                           Stretch="Uniform" VerticalAlignment="Center" HorizontalAlignment="Center"
                                            RenderOptions.BitmapScalingMode="Fant" />
-                                    <StackPanel>
-                                        <Image Name="PART_ImageIcon" MaxHeight="24" MaxWidth="24"
-                                               HorizontalAlignment="Left" Margin="0,0,0,4" />
+                                    <StackPanel Grid.Row="1" Width="200" HorizontalAlignment="Center">
+                                                <Image Name="PART_ImageIcon" MaxHeight="24" MaxWidth="24"
+                                                       HorizontalAlignment="Left" Margin="0,0,0,4" />
                                         <Grid Margin="0,8,0,0">
                                             <Grid.ColumnDefinitions>
                                                 <ColumnDefinition Width="*" />
@@ -95,8 +98,7 @@
                                                     Content="&#xeded;" FontFamily="{DynamicResource FontIcoFont}" />
                                         </Grid>
                                     </StackPanel>
-                                </StackPanel>
-                                </ScrollViewer>
+                                </Grid>
                                 <ScrollViewer Grid.Column="1" Margin="0,0,12,0"
                                               HorizontalScrollBarVisibility="Disabled" VerticalScrollBarVisibility="Auto"
                                               x:Name="PART_ScrollViewHost">
@@ -114,7 +116,7 @@
                                                     </Setter>
                                                 </Style>
                                                 <Style TargetType="Label" BasedOn="{StaticResource {x:Type Label}}">
-                                                    <Setter Property="Margin" Value="0,4,8,4" />
+                                                    <Setter Property="Margin" Value="0,2,6,2" />
                                                     <Setter Property="VerticalAlignment" Value="Top" />
                                                     <Setter Property="Foreground" Value="{DynamicResource TextBrush}" />
                                                 </Style>
@@ -146,7 +148,18 @@
                                                 <Button Name="PART_ButtonCompletionStatus" VerticalAlignment="Center" />
 
                                                 <Label Name="PART_ElemInstallDirectory" Content="{DynamicResource LOCGameInstallDirTitle}" />
-                                                <Button Name="PART_ButtonInstallDirectory" VerticalAlignment="Center" />
+                                                <Button Name="PART_ButtonInstallDirectory" VerticalAlignment="Center"
+                                                        ToolTip="{Binding Content, RelativeSource={RelativeSource Self}}"
+                                                        AutomationProperties.Name="{Binding Content, RelativeSource={RelativeSource Self}}">
+                                                    <Button.Template>
+                                                        <ControlTemplate TargetType="Button">
+                                                            <TextBlock Text="{TemplateBinding Content, Converter={StaticResource ObjectToStringConverter}}"
+                                                                       FontSize="{TemplateBinding FontSize}"
+                                                                       Foreground="{TemplateBinding Foreground}"
+                                                                       TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" />
+                                                        </ControlTemplate>
+                                                    </Button.Template>
+                                                </Button>
 
                                                 <Label Name="PART_ElemInstallSize" Content="{DynamicResource LOCInstallSizeLabel}" />
                                                 <TextBlock Name="PART_TextInstallSize" VerticalAlignment="Center" TextWrapping="Wrap" />
@@ -167,7 +180,7 @@
                                                 <ItemsControl Name="PART_ItemsPublishers" />
                                             </GridEx>
                                             <GridEx Grid.Column="1" ColumnCount="2" StarColumns="1"
-                                                    RowCount="14" AutoLayoutColumns="2">
+                                                    RowCount="12" AutoLayoutColumns="2">
                                                 <Grid.Resources>
                                                     <Style TargetType="TextBlock" BasedOn="{StaticResource BaseTextBlockStyle}" />
                                                 </Grid.Resources>
@@ -209,10 +222,15 @@
                                                 <Label Name="PART_ElemUserScore" Content="{DynamicResource LOCUserScore}" />
                                                 <TextBlock Name="PART_TextUserScore" VerticalAlignment="Center"
                                                            Style="{DynamicResource TextBlockGameScore}" />
-
-                                                <Label Name="PART_ElemLinks" Content="{DynamicResource LOCLinksLabel}" />
-                                                <ItemsControl Name="PART_ItemsLinks" />
                                             </GridEx>
+                                            </Grid>
+                                            <Grid Margin="0,6,0,0">
+                                                <Grid.ColumnDefinitions>
+                                                    <ColumnDefinition Width="Auto" />
+                                                    <ColumnDefinition Width="*" />
+                                                </Grid.ColumnDefinitions>
+                                                <Label Name="PART_ElemLinks" Content="{DynamicResource LOCLinksLabel}" />
+                                                <ItemsControl Name="PART_ItemsLinks" Grid.Column="1" />
                                             </Grid>
                                         </StackPanel>
 

@@ -8,9 +8,8 @@ Keita Classic Green brings the olive tones and understated controls of the
 classic Steam era to Playnite Desktop, with a cover grid at the heart of your
 library.
 
-> **Early preview:** built and tested with Playnite 10.67. The theme is still
-> evolving through hands-on feedback; some screens and extensions may need
-> further visual refinement.
+> Tested with Playnite 10.67. Other versions and third-party extension screens
+> have not been fully verified.
 
 ## Features
 
@@ -47,7 +46,8 @@ retain their own animations.
 ### Release ZIP
 
 1. Download the latest ZIP from [Releases](https://github.com/marcelofrau/keita_playnite/releases)
-   and extract it.
+   and extract it. Current stable release:
+   [v1.10.13](https://github.com/marcelofrau/keita_playnite/releases/tag/v1.10.13).
 2. Close Playnite completely, including its tray process.
 3. In the extracted folder, run the installer in PowerShell:
 
@@ -105,7 +105,7 @@ Install-Theme.ps1        Windows installer
 scripts/                 Release packaging
 docs/plan.md             Design, feedback and verification history
 tests/                   Theme, installer and package checks
-.github/workflows/       Windows CI and tag-triggered preview releases
+.github/workflows/       Windows CI and tag-triggered releases
 AGENTS.md                Project-specific development guidance
 THIRD_PARTY_LICENSES.md  Notices for adapted Playnite files
 ```

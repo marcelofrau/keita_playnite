@@ -51,13 +51,16 @@ jobs:
           if ($env:GITHUB_REF_NAME -cne "v$($Matches[1])") {
             throw 'The tag does not match the theme manifest version.'
           }
+          if (-not (Test-Path "./docs/releases/$($env:GITHUB_REF_NAME).md")) {
+            throw 'Release notes are missing for this tag.'
+          }
           $archive = ./scripts/Build-Package.ps1
           ./tests/Test-Package.ps1 -Archive $archive
           "PACKAGE_PATH=$archive" | Out-File -FilePath $env:GITHUB_ENV -Append
-      - name: Publish preview release
+      - name: Publish release
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release create $env:GITHUB_REF_NAME $env:PACKAGE_PATH --verify-tag --title "Keita Classic Green $env:GITHUB_REF_NAME" --generate-notes --prerelease
+          gh release create $env:GITHUB_REF_NAME $env:PACKAGE_PATH --verify-tag --title "Keita Classic Green $env:GITHUB_REF_NAME" --notes-file "./docs/releases/$($env:GITHUB_REF_NAME).md"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }

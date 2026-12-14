@@ -25,16 +25,48 @@ foreach ($name in $required) {
 [xml]$overviewXml = $overview
 $cover = $overviewXml.SelectSingleNode('//*[@Name="PART_ImageCover"]')
 $actions = $overviewXml.SelectSingleNode('//*[@Name="PART_ButtonPlayAction"]')
-if ($cover.Width -ne '200' -or
-    $actions.SelectSingleNode('ancestor::*[local-name()="StackPanel"][2]') -ne $cover.ParentNode) {
-    throw 'Cover or actions are not in the expected artwork column.'
+$artworkColumn = $cover.ParentNode
+$actionRow = $actions.SelectSingleNode('ancestor::*[local-name()="StackPanel"][1]')
+if ($cover.MaxWidth -ne '200' -or $cover.MaxHeight -ne '280' -or
+    $cover.Stretch -ne 'Uniform' -or $cover.HorizontalAlignment -ne 'Center' -or
+    $cover.VerticalAlignment -ne 'Center' -or $artworkColumn.LocalName -ne 'Grid' -or
+    $actionRow.ParentNode -ne $artworkColumn -or $actionRow.GetAttribute('Grid.Row') -ne '1' -or
+    $actionRow.Width -ne '200' -or $actionRow.HorizontalAlignment -ne 'Center' -or
+    $artworkColumn.SelectSingleNode('./*[local-name()="Grid.RowDefinitions"]/*[local-name()="RowDefinition"][1]').Height -ne '*' -or
+    $artworkColumn.SelectSingleNode('.//*[local-name()="ScrollViewer"]')) {
+    throw 'Cover must fit the available space above bottom-aligned actions.'
+}
+$artworkGrid = $artworkColumn.ParentNode
+$firstColumn = $artworkGrid.SelectSingleNode('./*[local-name()="Grid.ColumnDefinitions"]/*[local-name()="ColumnDefinition"][1]')
+if ($firstColumn.Width -ne '225' -or $artworkColumn.Margin -ne '0,0,12,0') {
+    throw 'Artwork column dimensions are incorrect.'
+}
+$metadataColumn = $artworkGrid.SelectSingleNode('./*[local-name()="Grid.ColumnDefinitions"]/*[local-name()="ColumnDefinition"][2]')
+if ($metadataColumn.MaxWidth -ne '850' -or
+    $overviewXml.SelectSingleNode('//*[local-name()="Style" and @TargetType="Label"]/*[local-name()="Setter" and @Property="Margin"]').Value -ne '0,2,6,2') {
+    throw 'Metadata column should stay compact without losing its two subcolumns.'
 }
 if ($overviewXml.SelectNodes('//*[local-name()="GridEx"]').Count -ne 2) {
     throw 'Metadata must contain two subcolumns.'
 }
+$links = $overviewXml.SelectSingleNode('//*[@Name="PART_ItemsLinks"]')
+$linksLabel = $overviewXml.SelectSingleNode('//*[@Name="PART_ElemLinks"]')
+if (-not $links -or -not $linksLabel -or $links.ParentNode -ne $linksLabel.ParentNode -or
+    $links.ParentNode.LocalName -ne 'Grid' -or $links.GetAttribute('Grid.Column') -ne '1' -or
+    $links.ParentNode.ParentNode.LocalName -ne 'StackPanel') {
+    throw 'Links must remain clickable in a full-width metadata row.'
+}
+$installFolder = $overviewXml.SelectSingleNode('//*[@Name="PART_ButtonInstallDirectory"]')
+$installText = $installFolder.SelectSingleNode('./*[local-name()="Button.Template"]/*[local-name()="ControlTemplate"]/*[local-name()="TextBlock"]')
+if (-not $installText -or $installText.TextTrimming -ne 'CharacterEllipsis' -or
+    $installText.TextWrapping -ne 'NoWrap' -or
+    $installFolder.GetAttribute('ToolTip') -notmatch 'Content' -or
+    $installFolder.GetAttribute('AutomationProperties.Name') -notmatch 'Content') {
+    throw 'Install folder must truncate only its visible text and retain the complete path in its tooltip.'
+}
 $title = $overviewXml.SelectSingleNode('//*[@Name="PART_TextDisplayName"]')
 $close = $overviewXml.SelectSingleNode('//*[local-name()="Button" and @ToolTip="Close game details"]')
-if (-not $close -or $title.ParentNode -ne $close.ParentNode -or
+if (-not $close -or $title.ParentNode -ne $close.ParentNode -or $title.FontWeight -ne 'SemiBold' -or
     $close.Width -ne '22' -or $close.Height -ne '22') {
     throw 'Title and square close button must share the details header.'
 }
